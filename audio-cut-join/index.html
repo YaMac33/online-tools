@@ -2,6 +2,8 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; worker-src 'self' blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>音声 切り取り・結合ツール</title>
 <!--
@@ -118,10 +120,10 @@
           <option value="0.5">0.5 秒</option><option value="1">1 秒</option><option value="2">2 秒</option>
         </select></div>
     </div>
-    <div class="settings" style="grid-template-columns:1fr">
+    <div class="settings one-col">
       <div><label class="cap" for="oName">ファイル名</label><input type="text" id="oName" value="編集済み音声" spellcheck="false"></div>
     </div>
-    <div class="bar" style="margin-top:14px">
+    <div class="bar export-bar">
       <button id="bPrev">▶ 全体をプレビュー</button>
       <button id="bPrevStop">■ 停止</button>
       <span class="small muted" id="prevStatus"></span>

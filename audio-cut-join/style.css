@@ -47,4 +47,6 @@
 
 /* 書き出し */
 .settings { margin-top: 10px; }
+.settings.one-col { grid-template-columns: 1fr; }
+.bar.export-bar { margin-top: 14px; }
 #result audio { margin-top: 8px; }
