@@ -85,7 +85,7 @@ GitHub Pages は**静的ファイルを配るだけ**で、サーバー側で動
 
 以降は `main` への push のたびに「検査 → ビルド → 公開」が走ります。検査に失敗すると、公開は更新されません。
 
-**公開しないツール**は `site.config.json` の `unpublished` に書きます。リポジトリには残したまま、公開サイトからはフォルダも入口ページのカードも消えます（カードは `index.html` の `data-tool` で対応づけています）。現在は `pdf-annotator` を非公開にしています（有償配布物のため。公開するときは一覧から外してください）。
+**公開しないツール**は `site.config.json` の `unpublished` に書きます。リポジトリには残したまま、公開サイトからはフォルダも入口ページのカードも消えます（カードは `index.html` の `data-tool` で対応づけています）。ツールのフォルダは公開したいが、配布用の原稿など一部のファイルは出したくないときは、`siteExclude` にファイルのパスを書きます（現在は `pdf-annotator/` 内の記事原稿3点が対象）。
 
 ## ツール一覧
 
@@ -94,10 +94,10 @@ GitHub Pages は**静的ファイルを配るだけ**で、サーバー側で動
 | 音声 切り取り・結合ツール | `audio-cut-join/` | 音声・動画（mp3 / wav / m4a / mp4 など）を読み込み、波形を見ながら範囲の切り取り・分割・並べ替え・結合を行い、MP3 または WAV で書き出す | lamejs |
 | MP4→MP3 音声抽出ツール | `mp4-to-mp3/` | 動画から音声だけを取り出して MP3 で保存する。ビットレート等のプリセットあり、複数ファイルの一括変換・一括保存に対応 | lamejs |
 | PDFツール | `pdf-tools/` | PDF の分割（ページ指定）、結合、画像から PDF への変換 | pdf-lib |
-| PDF書き込みビューアー（非公開） | `pdf-annotator/` | PDF 上への描画・テキスト注釈・消しゴム、元に戻す／やり直し、拡大縮小、注釈入り PDF の保存 | PDF.js, pdf-lib |
+| PDF書き込みビューアー | `pdf-annotator/` | PDF 上への描画・テキスト注釈・消しゴム、元に戻す／やり直し、拡大縮小、注釈入り PDF の保存 | PDF.js, pdf-lib |
 | 窓口受付当番表作成アプリ | `window-duty-app/` | 1か月分の窓口受付当番表を自動割当で作成し、セル入れ替え・名前書き換えで微調整、CSV（BOM 付き UTF-8）で出力する。データは localStorage に保存。使い方は `window-duty-app/README.html` | なし |
 
-> `pdf-annotator/` は個人利用を想定した配布物で、再配布は禁止です（詳細は `pdf-annotator/README.txt`）。
+> `pdf-annotator/` は、公開サイトでの利用は自由ですが、ZIP などでの再配布は禁止です（詳細は `pdf-annotator/README.txt`）。
 
 ## ディレクトリ構成
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // 公開物だけを _site/ に組み立てる（GitHub Pages に載せるのはこの中身だけ）。
 //  - 開発用のファイル（scripts/・package.json・*.md など）は含めない
-//  - site.config.json の unpublished に書いたフォルダは含めず、入口ページのカードも消す
+//  - site.config.json の unpublished に書いたフォルダは含めず、入口ページのカードも消す。siteExclude のファイルも含めない
 //  - フォルダに package.json と build スクリプトがあれば、ビルドして dist/ を公開する
 //    （TypeScript・Rust/Go の WebAssembly など、HTML 以外の言語で書くツール用）
 import { cpSync, rmSync, mkdirSync, readFileSync, writeFileSync, existsSync, readdirSync, statSync } from 'node:fs';
@@ -13,6 +13,7 @@ const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const OUT = join(ROOT, '_site');
 const config = JSON.parse(readFileSync(join(ROOT, 'site.config.json'), 'utf8'));
 const unpublished = new Set(config.unpublished ?? []);
+const siteExclude = config.siteExclude ?? [];
 
 const DEV_ONLY = new Set([
   '.git', '.github', '.gitignore', 'node_modules', '_site', 'scripts',
@@ -42,6 +43,9 @@ for (const name of readdirSync(ROOT)) {
   }
 }
 
+// 公開するフォルダの中でも出したくないファイル（配布用の原稿など）を消す
+for (const f of siteExclude) rmSync(join(OUT, f), { force: true });
+
 // 非公開にしたツールのカードを、公開用の入口ページから消す
 const indexPath = join(OUT, 'index.html');
 let index = readFileSync(indexPath, 'utf8');
@@ -50,4 +54,4 @@ for (const name of unpublished) {
   index = index.replace(card, '\n');
 }
 writeFileSync(indexPath, index);
-console.log(`site: ${OUT}（非公開: ${[...unpublished].join(', ') || 'なし'}）`);
+console.log(`site: ${OUT}（非公開: ${[...unpublished].join(', ') || 'なし'} / 除外ファイル: ${siteExclude.length}）`);
