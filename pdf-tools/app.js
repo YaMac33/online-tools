@@ -1,4 +1,5 @@
 const { PDFDocument } = PDFLib;
+const { downloadBlob, fmtSize, showMsg } = Tools;   // 共通ヘルパー（common/js/common.js）
 
 let mergeFiles = [];
 let imageFiles = [];
@@ -44,27 +45,14 @@ function init() {
   renderImageList();
 }
 
-function setStatus(areaId, message, type) {
-  const area = document.getElementById(areaId);
-  area.textContent = message || "";
-  area.className = "status";
+const STATUS_TYPES = { success: "ok", error: "ng", working: "working" };
 
-  if (message && type) {
-    area.classList.add("is-visible", type);
-  }
+function setStatus(areaId, message, type) {
+  showMsg(document.getElementById(areaId), message, STATUS_TYPES[type] || "info");
 }
 
 function downloadBytes(bytes, filename) {
-  const blob = new Blob([bytes], { type: "application/pdf" });
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement("a");
-
-  link.href = url;
-  link.download = filename;
-  document.body.appendChild(link);
-  link.click();
-  link.remove();
-  URL.revokeObjectURL(url);
+  downloadBlob(new Blob([bytes], { type: "application/pdf" }), filename);
 }
 
 function stripPdfExtension(filename) {
@@ -192,7 +180,7 @@ function renderMergeList() {
   list.innerHTML = "";
 
   if (!mergeFiles.length) {
-    list.innerHTML = '<div class="empty-list">PDFはまだ選択されていません。</div>';
+    list.innerHTML = '<div class="empty">PDFはまだ選択されていません。</div>';
     return;
   }
 
@@ -276,7 +264,7 @@ function renderImageList() {
   list.innerHTML = "";
 
   if (!imageFiles.length) {
-    list.innerHTML = '<div class="empty-list">画像はまだ選択されていません。</div>';
+    list.innerHTML = '<div class="empty">画像はまだ選択されていません。</div>';
     return;
   }
 
@@ -375,12 +363,12 @@ function createFileItem(file, index, total, type) {
   name.className = "file-name";
   meta.className = "file-meta";
   actions.className = "file-actions";
-  upButton.className = "small-button";
-  downButton.className = "small-button";
-  removeButton.className = "small-button";
+  upButton.className = "sm";
+  downButton.className = "sm";
+  removeButton.className = "sm";
 
   name.textContent = `${index + 1}. ${file.name}`;
-  meta.textContent = formatFileSize(file.size);
+  meta.textContent = fmtSize(file.size);
   upButton.textContent = "上へ";
   downButton.textContent = "下へ";
   removeButton.textContent = "削除";
@@ -428,18 +416,6 @@ function isSupportedImage(file) {
   const supportedExtension = /\.(png|jpe?g|webp)$/.test(name);
 
   return supportedType || supportedExtension;
-}
-
-function formatFileSize(bytes) {
-  if (bytes < 1024) {
-    return `${bytes} B`;
-  }
-
-  if (bytes < 1024 * 1024) {
-    return `${(bytes / 1024).toFixed(1)} KB`;
-  }
-
-  return `${(bytes / 1024 / 1024).toFixed(1)} MB`;
 }
 
 function normalizeError(error, fallbackMessage) {

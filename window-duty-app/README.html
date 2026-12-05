@@ -4,20 +4,21 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>説明書 - 窓口受付当番表作成アプリ</title>
+  <link rel="stylesheet" href="../common/css/common.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="app-shell">
-    <header class="app-header">
+  <div class="wrap wide">
+    <header>
       <h1>説明書</h1>
-      <p>窓口受付当番表作成アプリの使い方と仕様まとめです。</p>
+      <p class="sub">窓口受付当番表作成アプリの使い方と仕様まとめです。</p>
       <nav class="page-nav" aria-label="ページ移動">
-        <a href="index.html">アプリに戻る</a>
+        <a class="btn" href="index.html">アプリに戻る</a>
       </nav>
     </header>
 
     <main class="layout readme-content">
-      <section class="card">
+      <section class="panel">
         <h2>概要</h2>
         <p>
           このアプリは、1か月分の窓口受付当番表をブラウザだけで作成するためのツールです。
@@ -28,7 +29,7 @@
         </p>
       </section>
 
-      <section class="card">
+      <section class="panel">
         <h2>基本的な使い方</h2>
         <ol>
           <li>「サンプル職員を読み込む」または職員一覧から職員を追加します。</li>
@@ -40,7 +41,7 @@
         </ol>
       </section>
 
-      <section class="card">
+      <section class="panel">
         <h2>自動割当の主なルール</h2>
         <ul>
           <li>1日につきCW 午前・CW 昼・CW 午後・CW以外 午前・CW以外 昼1・CW以外 昼2・CW以外 午後の7枠を埋めます。</li>
@@ -55,7 +56,7 @@
         </ul>
       </section>
 
-      <section class="card">
+      <section class="panel">
         <h2>月別ルール</h2>
         <p>
           月別ルールでは、選択中の月だけに適用される目標回数の調整を登録できます。
@@ -67,7 +68,7 @@
         </p>
       </section>
 
-      <section class="card">
+      <section class="panel">
         <h2>手動調整</h2>
         <h3>セル入れ替え</h3>
         <p>
@@ -87,7 +88,7 @@
         </p>
       </section>
 
-      <section class="card">
+      <section class="panel">
         <h2>保存とCSV</h2>
         <ul>
           <li>職員、休暇、祝日、月別ルール、作成済み当番表はlocalStorageに保存されます。</li>

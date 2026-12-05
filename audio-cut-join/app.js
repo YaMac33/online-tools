@@ -1,6 +1,6 @@
 (() => {
   'use strict';
-  const $ = s => document.querySelector(s);
+  const { $, esc, clamp, fmtSize, fmtTime: fmt } = Tools;   // 共通ヘルパー（common/js/common.js）
   const BASE_RATE = 44100;   // 読み込み・表示用のサンプリングレート
   const PEAK_BLOCK = 256;    // 波形表示用のまとめ単位（サンプル数）
 
@@ -11,27 +11,12 @@
   let selId = null, seq = 0, busy = false;
 
   // ===================== ユーティリティ =====================
-  function fmt(t, d = 2) {
-    if (!isFinite(t)) t = 0;
-    const neg = t < 0; t = Math.abs(t);
-    const p = Math.pow(10, d);
-    t = Math.round(t * p) / p;
-    const h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60), s = t % 60;
-    const ss = s.toFixed(d).padStart(d ? d + 3 : 2, '0');
-    return (neg ? '-' : '') + (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + ss;
-  }
   function parseTime(str) {
     const parts = String(str).trim().replace(/：/g, ':').split(':');
     if (parts.length > 3 || parts.some(p => p === '' || isNaN(+p))) return NaN;
     return parts.reduce((acc, p) => acc * 60 + +p, 0);
   }
-  function fmtSize(n) {
-    return n >= 1073741824 ? (n / 1073741824).toFixed(2) + ' GB'
-         : n >= 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.ceil(n / 1024) + ' KB';
-  }
-  function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
   const tick = () => new Promise(r => setTimeout(r, 0));
-  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
   const selClip = () => clips.find(c => c.id === selId) || null;
   const srcOf = c => sources.get(c.srcId);

@@ -1,6 +1,7 @@
 (() => {
   'use strict';
-  const $ = s => document.querySelector(s);
+  const { $, esc, fmtSize } = Tools;   // 共通ヘルパー（common/js/common.js）
+  const fmtTime = (sec) => Tools.fmtTime(sec, 0);   // 秒単位で表示
   const drop = $('#drop'), fileInput = $('#file'), list = $('#list');
   const runBtn = $('#run'), dlAllBtn = $('#dlAll'), clearBtn = $('#clear');
   const selBitrate = $('#bitrate'), selCh = $('#channels'), selRate = $('#rate');
@@ -60,17 +61,6 @@
     refresh();
   }
 
-  function fmtSize(n) {
-    return n >= 1073741824 ? (n / 1073741824).toFixed(2) + ' GB'
-         : n >= 1048576 ? (n / 1048576).toFixed(1) + ' MB'
-         : (n / 1024).toFixed(0) + ' KB';
-  }
-  function fmtTime(sec) {
-    sec = Math.round(sec);
-    const h = Math.floor(sec / 3600), m = Math.floor(sec % 3600 / 60), s = sec % 60;
-    return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(s).padStart(2, '0');
-  }
-  function esc(s) { return s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
 
   function render(it, status = '', cls = '', progress = null) {
     let html = `<div class="row">

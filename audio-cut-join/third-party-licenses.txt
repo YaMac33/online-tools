@@ -1,6 +1,0 @@
-This product includes:
-
-lamejs 1.2.1
-Licensed under the GNU Lesser General Public License v3.0 (LGPL-3.0)
-https://github.com/zhuker/lamejs
-Bundled as a separate file: lib/lamejs/lamejs.js (replaceable)

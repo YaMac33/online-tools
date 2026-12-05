@@ -1,0 +1,238 @@
+/* ==========================================================================
+   tools 共通スタイル
+   全ツールの index.html から  <link rel="stylesheet" href="../common/css/common.css">
+   で読み込みます。ツール固有のレイアウトだけを各ツールの style.css に書きます。
+   色は必ず下のトークン（--xxx）を使い、直接の色指定は避けます（ダークモード対応のため）。
+   ========================================================================== */
+
+/* ---------- トークン（ライト／ダーク） ---------- */
+:root {
+  color-scheme: light dark;
+  --bg: #f5f6f8;
+  --panel: #ffffff;
+  --panel-alt: #f8fafc;      /* パネル内のうすい背景（表の見出し・補助エリア） */
+  --sunken: #e6ebf1;         /* 一段くぼんだ背景（ビューア周り） */
+  --text: #1f2328;
+  --muted: #66707a;
+  --line: #d8dde3;
+  --line-strong: #b9c4d2;
+  --accent: #2563eb;
+  --accent-strong: #1d4ed8;
+  --accent-weak: #e8efff;
+  --on-accent: #ffffff;
+  --ok: #15803d;
+  --ok-bg: #ecfdf5;
+  --ok-solid: #15803d;
+  --ng: #b91c1c;
+  --ng-bg: #fef2f2;
+  --warn: #9a3412;
+  --warn-bg: #fff7ed;
+  --info: #1d4ed8;
+  --info-bg: #eff6ff;
+  --working: #8a5a00;
+  --working-bg: #fff8df;
+  --shadow: 0 8px 22px rgba(15, 23, 42, 0.10);
+  --radius: 8px;
+  --radius-sm: 6px;
+  --font: "Segoe UI", "Hiragino Sans", "Yu Gothic", "Meiryo", system-ui, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #16181c;
+    --panel: #1f2227;
+    --panel-alt: #262a31;
+    --sunken: #12141a;
+    --text: #e6e8eb;
+    --muted: #9aa3ad;
+    --line: #353a41;
+    --line-strong: #4a525c;
+    --accent: #6b9bff;
+    --accent-strong: #8fb2ff;
+    --accent-weak: #24314d;
+    --on-accent: #0b1220;
+    --ok: #4ade80;
+    --ok-bg: #12281b;
+    --ok-solid: #16a34a;
+    --ng: #f87171;
+    --ng-bg: #2d1618;
+    --warn: #fdba74;
+    --warn-bg: #2d2012;
+    --info: #93c5fd;
+    --info-bg: #172338;
+    --working: #fcd34d;
+    --working-bg: #2a2410;
+    --shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+  }
+}
+
+/* ---------- リセット・基本 ---------- */
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.6 var(--font);
+}
+
+h1 { margin: 0 0 4px; font-size: 22px; line-height: 1.3; }
+h2 { margin: 0 0 10px; font-size: 16px; line-height: 1.35; }
+h3 { margin: 0; font-size: 14px; }
+p { margin-top: 0; }
+
+:focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 35%, transparent); outline-offset: 2px; }
+
+/* ---------- レイアウト ---------- */
+.wrap { max-width: 980px; margin: 0 auto; padding: 24px 16px 48px; }
+.wrap.wide { max-width: 1180px; }
+.sub { margin: 0 0 20px; color: var(--muted); }
+
+.panel {
+  margin-bottom: 16px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+.panel-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.panel-head h2 { margin: 0; }
+
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.spacer { flex: 1; }
+.settings { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.settings select, .settings input { width: 100%; }
+.presets { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+
+/* ---------- 文字まわりの部品 ---------- */
+.muted { color: var(--muted); }
+.small { font-size: 12px; }
+.note { color: var(--muted); font-size: 12px; }
+.hint { margin-top: 8px; color: var(--muted); font-size: 12px; }
+.empty { padding: 14px; color: var(--muted); font-size: 13px; text-align: center; }
+.ok { color: var(--ok); }
+.ng { color: var(--ng); }
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--panel-alt);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+/* ---------- ボタン ---------- */
+button, .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  padding: 5px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+button:hover, .btn:hover { border-color: var(--accent); }
+button:disabled { opacity: 0.45; cursor: not-allowed; }
+button:disabled:hover { border-color: var(--line-strong); }
+
+button.primary, .btn.primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+}
+button.primary:hover, .btn.primary:hover { border-color: var(--accent-strong); background: var(--accent-strong); }
+button.danger { border-color: var(--ng); color: var(--ng); }
+button.danger:hover { background: var(--ng-bg); }
+button.active { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
+button.sm { min-height: 28px; padding: 2px 8px; font-size: 13px; }
+button.icon { min-height: 28px; min-width: 30px; padding: 2px 8px; }
+button.block { width: 100%; min-height: 42px; }
+
+/* ダウンロードリンク（ボタン風） */
+a.dl {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--ok-solid);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* ---------- フォーム ---------- */
+input[type="text"], input[type="number"], input[type="date"], input[type="search"], input:not([type]), select, textarea {
+  min-height: 34px;
+  padding: 5px 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+}
+input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+.w-full { width: 100%; }
+.cap { display: block; margin-bottom: 3px; color: var(--muted); font-size: 12px; }
+.field { display: grid; gap: 4px; }
+.field > span { color: var(--muted); font-size: 12px; font-weight: 600; }
+.field input, .field select { width: 100%; }
+progress { width: 100%; height: 8px; accent-color: var(--accent); }
+audio { width: 100%; height: 36px; margin-top: 8px; }
+
+/* ---------- ファイルのドロップ領域 ---------- */
+.drop {
+  position: relative;
+  display: grid;
+  gap: 2px;
+  padding: 22px 16px;
+  place-content: center;
+  border: 2px dashed var(--line-strong);
+  border-radius: var(--radius);
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+.drop:hover, .drop:focus-within, .drop.over, body.dragging .drop { border-color: var(--accent); background: var(--accent-weak); }
+.drop-title { display: block; font-size: 15px; font-weight: 700; }
+.drop-note { color: var(--muted); font-size: 12px; }
+/* label.drop の中の file input は見えなくする（キーボード操作は残す） */
+.drop > input[type="file"] { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+
+/* ---------- メッセージ（成功・失敗・注意など） ---------- */
+.msg { margin: 12px 0; padding: 10px 12px; border-radius: var(--radius-sm); font-weight: 600; }
+.msg.ok { background: var(--ok-bg); color: var(--ok); }
+.msg.ng { background: var(--ng-bg); color: var(--ng); }
+.msg.warn { background: var(--warn-bg); color: var(--warn); }
+.msg.info { background: var(--info-bg); color: var(--info); }
+.msg.working { background: var(--working-bg); color: var(--working); }
+
+/* ---------- 表 ---------- */
+.table-wrap { width: 100%; overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); }
+.table-wrap table { width: 100%; min-width: 520px; border-collapse: collapse; }
+.table-wrap th, .table-wrap td { padding: 9px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; }
+.table-wrap th { background: var(--panel-alt); color: var(--muted); font-size: 13px; white-space: nowrap; }
+.table-wrap tbody tr:last-child td { border-bottom: 0; }
+.table-wrap .empty-cell { padding: 24px 12px; color: var(--muted); text-align: center; }
+
+/* ---------- 幅が狭い画面 ---------- */
+@media (max-width: 640px) {
+  .wrap { padding: 16px 12px 32px; }
+  .panel { padding: 14px; }
+}

@@ -9,13 +9,14 @@
   "use strict";
 
   if (!window.pdfjsLib || !window.PDFLib) {
-    alert("PDF.js または pdf-lib が読み込めません。lib フォルダの配置を確認してください。");
+    alert("PDF.js または pdf-lib が読み込めません。common/lib フォルダの配置を確認してください。");
     return;
   }
 
-  pdfjsLib.GlobalWorkerOptions.workerSrc = "lib/pdfjs/pdf.worker.min.js";
+  pdfjsLib.GlobalWorkerOptions.workerSrc = "../common/lib/pdfjs/pdf.worker.min.js";
 
   const { PDFDocument, rgb, StandardFonts } = PDFLib;
+  const { clamp, downloadBlob, showMsg } = Tools;   // 共通ヘルパー（common/js/common.js）
 
   const state = {
     pdfDocument: null,
@@ -1050,19 +1051,7 @@
   }
 
   function showMessage(message, isError) {
-    elements.messageArea.textContent = message;
-    elements.messageArea.classList.toggle("error", Boolean(isError));
-  }
-
-  function downloadBlob(blob, fileName) {
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = fileName;
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-    URL.revokeObjectURL(url);
+    showMsg(elements.messageArea, message, isError ? "ng" : "info");
   }
 
   function hexToRgb(hexColor) {
@@ -1082,9 +1071,5 @@
     const nearestX = ax + progress * dx;
     const nearestY = ay + progress * dy;
     return Math.hypot(px - nearestX, py - nearestY);
-  }
-
-  function clamp(value, min, max) {
-    return Math.min(Math.max(value, min), max);
   }
 })();

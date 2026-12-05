@@ -1175,14 +1175,7 @@
 
     const csv = rows.map((row) => row.map(escapeCsv).join(",")).join("\r\n");
     const blob = new Blob([`\uFEFF${csv}`], { type: "text/csv;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = `window-duty-${state.selectedYear}-${String(state.selectedMonth).padStart(2, "0")}.csv`;
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-    URL.revokeObjectURL(url);
+    Tools.downloadBlob(blob, `window-duty-${state.selectedYear}-${String(state.selectedMonth).padStart(2, "0")}.csv`);
     showMessage("CSVを出力しました。", "success");
   }
 
@@ -1306,14 +1299,10 @@
     return value > 0 ? `+${value}` : String(value);
   }
 
-  function showMessage(text, type = "info") {
-    elements.messageArea.innerHTML = "";
-    if (!text) return;
+  const MESSAGE_TYPES = { success: "ok", error: "ng", warning: "warn", info: "info" };
 
-    const message = document.createElement("div");
-    message.className = `message ${type}`;
-    message.textContent = text;
-    elements.messageArea.appendChild(message);
+  function showMessage(text, type = "info") {
+    Tools.showMsg(elements.messageArea, text, MESSAGE_TYPES[type] || "info");
   }
 
   function createId(prefix) {
@@ -1321,12 +1310,7 @@
   }
 
   function escapeHtml(value) {
-    return String(value ?? "")
-      .replaceAll("&", "&amp;")
-      .replaceAll("<", "&lt;")
-      .replaceAll(">", "&gt;")
-      .replaceAll('"', "&quot;")
-      .replaceAll("'", "&#039;");
+    return Tools.esc(value);   // 共通ヘルパー（common/js/common.js）
   }
 
   function escapeCsv(value) {

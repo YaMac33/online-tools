@@ -6,11 +6,12 @@
   <meta name="author" content="YaMac33">
   <meta name="description" content="オフラインで使えるPDF書き込みツール">
   <title>PDF書き込みビューアー</title>
+  <link rel="stylesheet" href="../common/css/common.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="app-toolbar" aria-label="PDF操作ツールバー">
-    <label class="file-button">
+    <label class="btn file-button">
       PDF選択
       <input id="pdfFileInput" type="file" accept="application/pdf">
     </label>
@@ -75,12 +76,12 @@
 
     <div class="toolbar-group">
       <button id="clearPageButton" type="button">現在ページをクリア</button>
-      <button id="savePdfButton" class="primary-button" type="button">保存</button>
+      <button id="savePdfButton" class="primary" type="button">保存</button>
     </div>
   </header>
 
   <main class="workspace">
-    <p id="messageArea" class="message-area">PDFを選択してください。注釈はPDF本文を直接変更せず、保存時に焼き込みます。</p>
+    <p id="messageArea" class="msg info message-area">PDFを選択してください。注釈はPDF本文を直接変更せず、保存時に焼き込みます。</p>
 
     <section id="viewerShell" class="viewer-shell" aria-label="PDF表示エリア">
       <div id="pageLayer" class="page-layer">
@@ -93,22 +94,17 @@
   <div id="textEditor" class="text-editor" hidden>
     <input id="textEditorInput" type="text" placeholder="テキストを入力">
     <button id="textConfirmButton" type="button">確定</button>
-    <button id="textDeleteButton" class="danger-button" type="button">削除</button>
+    <button id="textDeleteButton" class="danger" type="button">削除</button>
     <button id="textCancelButton" type="button">取消</button>
   </div>
 
-  <footer style="text-align:center; font-size:12px; color:#888; margin-top:8px;">
+  <footer class="note app-footer">
     Created by YaMac33
   </footer>
 
-  <script src="lib/pdfjs/pdf.min.js"></script>
-  <script src="lib/pdf-lib/pdf-lib.min.js"></script>
+  <script src="../common/lib/pdfjs/pdf.min.js"></script>
+  <script src="../common/lib/pdf-lib/pdf-lib.min.js"></script>
+  <script src="../common/js/common.js"></script>
   <script src="app.js"></script>
-
-  <!--
-    CDNで一時的に試す場合の例です。本番利用では上のローカル lib 配下の読み込みを使ってください。
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
-  -->
 </body>
 </html>

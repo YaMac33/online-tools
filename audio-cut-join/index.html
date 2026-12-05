@@ -12,6 +12,7 @@
   - 推奨ブラウザ：Microsoft Edge / Google Chrome（最新版）
   MP3エンコーダ：lamejs 1.2.1（LGPL-3.0, https://github.com/zhuker/lamejs）を同梱
 -->
+<link rel="stylesheet" href="../common/css/common.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -20,9 +21,9 @@
   <p class="sub">音声や動画を読み込み、必要な部分だけ切り取って好きな順に並べ、1つのファイルに書き出します。処理はすべてこのPC内で行われます。</p>
 
   <div class="panel">
-    <div id="drop" tabindex="0">
-      <strong>音声・動画ファイルをドロップして追加</strong>
-      <span>またはクリックして選択（複数可・mp3 / wav / m4a / mp4 など）</span>
+    <div id="drop" class="drop" tabindex="0">
+      <span class="drop-title">音声・動画ファイルをドロップして追加</span>
+      <span class="drop-note">またはクリックして選択（複数可・mp3 / wav / m4a / mp4 など）</span>
     </div>
     <input type="file" id="file" accept="audio/*,video/*,.mp3,.wav,.m4a,.mp4,.aac,.ogg,.webm" multiple hidden>
     <div id="loading"></div>
@@ -138,7 +139,8 @@
   </p>
 </div>
 
-<script src="lib/lamejs/lamejs.js"></script>
+<script src="../common/lib/lamejs/lamejs.js"></script>
+<script src="../common/js/common.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
