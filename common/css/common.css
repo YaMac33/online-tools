@@ -111,6 +111,11 @@ p { margin-top: 0; }
 .settings { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
 .settings select, .settings input { width: 100%; }
 .presets { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+/* カード一覧（入口ページなど）。.cards の中に .panel を並べる */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+.cards .panel { display: flex; flex-direction: column; gap: 8px; margin-bottom: 0; }
+.cards .panel p { flex: 1; margin: 0; }
+.cards .panel > .btn { align-self: flex-start; }
 
 /* ---------- 文字まわりの部品 ---------- */
 .muted { color: var(--muted); }
