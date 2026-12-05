@@ -1,0 +1,15 @@
+{
+  "name": "online-tools",
+  "private": true,
+  "description": "ブラウザ内だけで完結するツール集（GitHub Pages で公開）。この package.json は検査・公開用の補助で、ツール本体の実行には不要です。",
+  "type": "module",
+  "scripts": {
+    "check": "node scripts/check-egress.mjs",
+    "build": "node scripts/build-site.mjs",
+    "verify": "node scripts/verify-pages.mjs --dir _site",
+    "test": "npm run check && npm run build && npm run verify"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.50.0"
+  }
+}

@@ -1,0 +1,4 @@
+{
+  "_comment": "unpublished に書いたフォルダは、リポジトリには残したまま GitHub Pages の公開物（_site）から外す。入口ページ index.html の data-tool が同じ名前のカードも一緒に消える。",
+  "unpublished": ["pdf-annotator"]
+}
