@@ -4,26 +4,27 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>窓口受付当番表作成アプリ</title>
+  <link rel="stylesheet" href="../common/css/common.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="app-shell">
-    <header class="app-header">
+  <div class="wrap wide">
+    <header>
       <h1>窓口受付当番表作成アプリ</h1>
-      <p>平日のCW枠・CW以外枠を、職員ごとの総回数・枠別回数・月別調整ルールを見ながら自動割当します。</p>
+      <p class="sub">平日のCW枠・CW以外枠を、職員ごとの総回数・枠別回数・月別調整ルールを見ながら自動割当します。</p>
       <nav class="page-nav" aria-label="ページ移動">
-        <a href="README.html">説明書を見る</a>
+        <a class="btn" href="README.html">説明書を見る</a>
       </nav>
     </header>
 
     <main class="layout">
-      <section class="card schedule-card" aria-labelledby="schedule-title">
-        <div class="section-heading">
+      <section class="panel schedule-card" aria-labelledby="schedule-title">
+        <div class="panel-head">
           <div>
             <h2 id="schedule-title">当番表作成</h2>
-            <p class="section-note">CWは午前・昼・午後、CW以外は午前・昼1・昼2・午後がなるべく均等になるように割当します。土日と手動祝日は除外します。</p>
+            <p class="note">CWは午前・昼・午後、CW以外は午前・昼1・昼2・午後がなるべく均等になるように割当します。土日と手動祝日は除外します。</p>
           </div>
-          <span id="scheduleLabel" class="count-label">未作成</span>
+          <span id="scheduleLabel" class="badge">未作成</span>
         </div>
 
         <div class="action-panel">
@@ -55,12 +56,12 @@
           <button id="csvBtn" type="button">CSV出力</button>
         </div>
 
-        <div id="messageArea" class="message-area" role="status" aria-live="polite"></div>
+        <div id="messageArea" class="msg" role="status" aria-live="polite" hidden></div>
 
         <div class="swap-panel" aria-labelledby="swap-title">
           <div>
             <h3 id="swap-title">手動入れ替え</h3>
-            <p class="section-note">当番表内の名前を2つ選択し、その2枠だけを入れ替えます。</p>
+            <p class="note">当番表内の名前を2つ選択し、その2枠だけを入れ替えます。</p>
           </div>
           <div class="swap-selection">
             <div class="swap-chip">
@@ -107,13 +108,13 @@
         </div>
       </section>
 
-      <section class="card" aria-labelledby="rule-title">
-        <div class="section-heading">
+      <section class="panel" aria-labelledby="rule-title">
+        <div class="panel-head">
           <div>
             <h2 id="rule-title">月別ルール</h2>
-            <p class="section-note">選択中の月だけに適用する調整です。例：前月少なかった人を今月は1回増やす。</p>
+            <p class="note">選択中の月だけに適用する調整です。例：前月少なかった人を今月は1回増やす。</p>
           </div>
-          <span id="ruleMonthLabel" class="count-label">当月</span>
+          <span id="ruleMonthLabel" class="badge">当月</span>
         </div>
 
         <div class="form-row monthly-rule-form">
@@ -161,8 +162,8 @@
       </section>
 
       <section class="settings-grid">
-        <section class="card" aria-labelledby="vacation-title">
-          <div class="section-heading">
+        <section class="panel" aria-labelledby="vacation-title">
+          <div class="panel-head">
             <h2 id="vacation-title">休暇設定</h2>
           </div>
 
@@ -198,8 +199,8 @@
           </div>
         </section>
 
-        <section class="card" aria-labelledby="holiday-title">
-          <div class="section-heading">
+        <section class="panel" aria-labelledby="holiday-title">
+          <div class="panel-head">
             <h2 id="holiday-title">祝日設定</h2>
           </div>
 
@@ -236,10 +237,10 @@
         </section>
       </section>
 
-      <details class="card staff-details">
+      <details class="panel staff-details">
         <summary>
           <span>職員一覧</span>
-          <span id="staffCount" class="count-label">0人</span>
+          <span id="staffCount" class="badge">0人</span>
         </summary>
 
         <div class="staff-tools">
@@ -282,11 +283,11 @@
         </div>
       </details>
 
-      <section class="card" aria-labelledby="summary-title">
-        <div class="section-heading">
+      <section class="panel" aria-labelledby="summary-title">
+        <div class="panel-head">
           <div>
             <h2 id="summary-title">割当バランス</h2>
-            <p class="section-note">作成後に、職員ごとの総回数と枠別の回数を確認できます。</p>
+            <p class="note">作成後に、職員ごとの総回数と枠別の回数を確認できます。</p>
           </div>
         </div>
 
@@ -318,6 +319,7 @@
     </main>
   </div>
 
+  <script src="../common/js/common.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

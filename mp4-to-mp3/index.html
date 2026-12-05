@@ -11,6 +11,7 @@
   - 推奨ブラウザ：Microsoft Edge / Google Chrome（最新版）
   MP3エンコーダ：lamejs 1.2.1（LGPL-3.0, https://github.com/zhuker/lamejs）を同梱
 -->
+<link rel="stylesheet" href="../common/css/common.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -19,9 +20,9 @@
   <p class="sub">動画から音声だけを取り出してMP3で保存します。処理はすべてこのPC内で行われ、ファイルは外部に送信されません。</p>
 
   <div class="panel">
-    <div id="drop" tabindex="0">
-      <strong>ここに動画ファイルをドロップ</strong>
-      <span>またはクリックして選択（複数可・mp4 / mov / m4a / webm など）</span>
+    <div id="drop" class="drop" tabindex="0">
+      <span class="drop-title">ここに動画ファイルをドロップ</span>
+      <span class="drop-note">またはクリックして選択（複数可・mp4 / mov / m4a / webm など）</span>
     </div>
     <input type="file" id="file" accept="video/*,audio/*,.mp4,.m4a,.mov" multiple hidden>
   </div>
@@ -34,7 +35,7 @@
     </div>
     <div class="settings">
       <div>
-        <label for="bitrate">ビットレート</label>
+        <label class="cap" for="bitrate">ビットレート</label>
         <select id="bitrate">
           <option value="32">32 kbps</option>
           <option value="48">48 kbps</option>
@@ -47,14 +48,14 @@
         </select>
       </div>
       <div>
-        <label for="channels">チャンネル</label>
+        <label class="cap" for="channels">チャンネル</label>
         <select id="channels">
           <option value="2" selected>ステレオ</option>
           <option value="1">モノラル</option>
         </select>
       </div>
       <div>
-        <label for="rate">サンプリングレート</label>
+        <label class="cap" for="rate">サンプリングレート</label>
         <select id="rate">
           <option value="48000">48,000 Hz</option>
           <option value="44100" selected>44,100 Hz</option>
@@ -68,7 +69,7 @@
   </div>
 
   <div class="panel">
-    <div class="actions" style="margin-bottom:12px">
+    <div class="actions">
       <button class="primary" id="run" disabled>変換開始</button>
       <button id="dlAll" disabled>すべて保存</button>
       <span class="spacer"></span>
@@ -83,7 +84,8 @@
   </p>
 </div>
 
-<script src="lib/lamejs/lamejs.js"></script>
+<script src="../common/lib/lamejs/lamejs.js"></script>
+<script src="../common/js/common.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
